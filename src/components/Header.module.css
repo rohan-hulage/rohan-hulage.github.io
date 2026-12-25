@@ -25,10 +25,6 @@
   white-space: nowrap;
 }
 
-.name img {
-  border-radius: 50%;
-}
-
 .nav {
   display: flex;
   gap: 0.25rem;

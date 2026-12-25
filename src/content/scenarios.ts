@@ -21,7 +21,7 @@ export const scenarios: Scenario[] = [
     engine: { icon: 'workflow', label: 'Power Automate flow', log: 'Flow picks the approval route' },
     tools: [
       { icon: 'user-check', label: 'Manager approval', log: 'Manager approves in Teams' },
-      { icon: 'cloud', label: 'AWS Lambda', log: 'Order details sent to the next system' },
+      { icon: 'app', label: 'SharePoint', log: 'Request details saved to a list' },
       { icon: 'database', label: 'Dataverse', log: 'Record updated' },
     ],
     result: { icon: 'bell', label: 'Team notified', log: 'Outlook and Teams messages sent' },

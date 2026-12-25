@@ -1,4 +1,3 @@
-import avatar from '../assets/avatar.webp'
 import { profile } from '../content/profile.ts'
 import ButtonLink from './ButtonLink.tsx'
 import styles from './Header.module.css'
@@ -16,7 +15,7 @@ export default function Header() {
     <header className={styles.header}>
       <div className={`wrap ${styles.bar}`}>
         <a className={styles.name} href="#main">
-          <img src={avatar} alt="" width="38" height="38" />
+          <img src="/favicon.svg" alt="" width="38" height="38" />
           {profile.name}
         </a>
         <nav className={styles.nav} aria-label="Sections">
