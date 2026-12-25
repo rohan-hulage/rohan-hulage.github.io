@@ -1,0 +1,16 @@
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 0.28rem 0.65rem;
+  border-radius: 8px;
+  background: var(--tag);
+  color: var(--tag-text);
+  font-size: 0.9rem;
+  font-weight: 500;
+}

@@ -1,0 +1,143 @@
+.current {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.current header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1.75rem 2rem;
+  background: var(--blue-fill);
+  color: #fff;
+}
+
+.current header h3 {
+  font-size: 1.625rem;
+}
+
+.current header p {
+  font-size: 1.0625rem;
+}
+
+.period {
+  color: var(--text-soft);
+}
+
+.current header .period {
+  color: inherit;
+  font-weight: 600;
+}
+
+/* 1px gaps over the line colour draw the grid rules */
+.areas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  padding: 0;
+  background: var(--line);
+  list-style: none;
+}
+
+.areas li {
+  padding: 1.75rem 2rem;
+  background: var(--surface);
+}
+
+.areaIcon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 11px;
+  background: var(--blue-tint);
+  color: var(--blue);
+  place-items: center;
+}
+
+.areas h4 {
+  margin-top: 1rem;
+  font-size: 1.1875rem;
+}
+
+.areas p {
+  margin-top: 0.35rem;
+  color: var(--text-soft);
+}
+
+.learning {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.15rem 2rem;
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.learning svg {
+  flex: none;
+  color: var(--amber);
+}
+
+.earlier {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+  margin-top: 2.75rem;
+  padding-inline: 2rem;
+}
+
+.earlier h3 {
+  margin-top: 0.35rem;
+  font-size: 1.25rem;
+}
+
+.earlier ul {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+  padding-left: 1.1rem;
+  color: var(--text-soft);
+}
+
+.grade {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+  color: var(--text-soft);
+}
+
+.grade svg {
+  color: var(--blue);
+}
+
+@media (max-width: 60rem) {
+  .areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .earlier {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .areas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .areas li,
+  .current header,
+  .learning {
+    padding: 1.35rem 1.25rem;
+  }
+
+  .earlier {
+    padding-inline: 1.25rem;
+  }
+}

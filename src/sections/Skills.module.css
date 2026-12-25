@@ -1,0 +1,57 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.tile h3 {
+  font-size: 1.375rem;
+}
+
+.visual {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  padding-block: 1.5rem;
+}
+
+.chat {
+  grid-column: span 2;
+}
+
+.none {
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 60rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 44rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chat {
+    grid-column: auto;
+  }
+
+  .tile {
+    padding: 1.35rem 1.25rem;
+  }
+}

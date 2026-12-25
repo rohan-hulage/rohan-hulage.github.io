@@ -1,0 +1,59 @@
+/* Blue comes from the avatar. Green, blue and amber also mean done, running and waiting. */
+:root {
+  color-scheme: dark;
+
+  --bg: #0a1226;
+  --band: #0d1730;
+  --surface: #121d3a;
+  --surface-2: #1b2850;
+  --canvas: #0e1831;
+  --dot: #2a3965;
+  --line: #22305a;
+  --line-strong: #37497f;
+  --text: #f0f4ff;
+  --text-soft: #b1bedf;
+  --header: rgb(10 18 38 / 88%);
+  --tag: #1d2b57;
+  --tag-text: #d3defd;
+
+  --blue: #7aa8ff;
+  --blue-fill: #2560ee;
+  --blue-fill-hover: #1c4fcd;
+  --blue-tint: rgb(92 146 255 / 20%);
+  --green: #54dba6;
+  --green-solid: #14935f;
+  --green-tint: rgb(84 219 166 / 15%);
+  --amber: #ffc65c;
+
+  --shadow: 0 24px 60px rgb(2 6 20 / 45%);
+
+  --display: 'Red Hat Display Variable', 'Segoe UI', sans-serif;
+  --body: 'Red Hat Text Variable', 'Segoe UI', sans-serif;
+  --mono: 'Red Hat Mono Variable', Consolas, monospace;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #fff;
+  --band: #f1f5ff;
+  --surface: #fff;
+  --surface-2: #e9effe;
+  --canvas: #f6f9ff;
+  --dot: #cbd7f3;
+  --line: #dce4f6;
+  --line-strong: #b9c7e8;
+  --text: #0e1a3a;
+  --text-soft: #4a5a82;
+  --header: rgb(255 255 255 / 90%);
+  --tag: #e6edff;
+  --tag-text: #1d3a86;
+
+  --blue: #1f57e0;
+  --blue-tint: rgb(37 96 238 / 14%);
+  --green: #0b7a51;
+  --green-tint: rgb(20 147 95 / 13%);
+  --amber: #a05e00;
+
+  --shadow: 0 24px 50px rgb(30 60 140 / 14%);
+}

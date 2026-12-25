@@ -1,0 +1,253 @@
+.panel {
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs button {
+  min-height: 2.75rem;
+  padding: 0.35rem 0.4rem;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.tabs button:hover {
+  color: var(--text);
+}
+
+.tabs button[aria-pressed='true'] {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* the dotted canvas automation builders use */
+.canvas {
+  position: relative;
+  height: 23.5rem;
+  background: radial-gradient(var(--dot) 1px, transparent 1.4px) 0 0 / 20px 20px var(--canvas);
+}
+
+.canvas > svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+
+.edge {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.edge.done {
+  stroke: var(--green);
+}
+
+.edge.active {
+  stroke: var(--blue);
+  stroke-dasharray: 6 6;
+  animation: travel 500ms linear infinite;
+}
+
+.nodes {
+  padding: 0;
+  list-style: none;
+}
+
+.node {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  max-width: 31%;
+  padding: 0.5rem 0.75rem 0.5rem 0.5rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transform: translate(-50%, -50%);
+  transition: border-color 200ms, color 200ms;
+}
+
+.node:first-child,
+.node:last-child,
+.engine {
+  max-width: none;
+  white-space: nowrap;
+}
+
+.nodeIcon {
+  display: grid;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9px;
+  background: var(--surface-2);
+  place-items: center;
+}
+
+.engine {
+  padding: 0.65rem 1rem 0.65rem 0.65rem;
+  font-size: 1rem;
+}
+
+.engine .nodeIcon {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.node.active {
+  border-color: var(--blue);
+  color: var(--text);
+  animation: pulse 950ms ease-out;
+}
+
+.node.active .nodeIcon {
+  background: var(--blue-fill);
+  color: #fff;
+}
+
+.node.done {
+  border-color: var(--green);
+  color: var(--text);
+}
+
+.node.done .nodeIcon {
+  background: var(--green-tint);
+  color: var(--green);
+}
+
+.log {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.log ol {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  list-style: none;
+}
+
+.log li {
+  position: relative;
+  padding-left: 1.4rem;
+  opacity: 0;
+}
+
+.log li::before {
+  position: absolute;
+  top: 0.4em;
+  left: 0.15rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--green);
+  content: '';
+}
+
+.log li.done,
+.log li.active {
+  opacity: 1;
+}
+
+.log li.done {
+  color: var(--text-soft);
+}
+
+.log li.active::before {
+  background: var(--blue);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0.75rem 0.6rem 1.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--text-soft);
+  font-size: 0.86rem;
+}
+
+.footer button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.footer button:disabled {
+  color: var(--text-soft);
+  cursor: default;
+}
+
+@keyframes travel {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 0 0 var(--blue-tint);
+  }
+
+  60% {
+    box-shadow: 0 0 0 12px var(--blue-tint);
+  }
+
+  to {
+    box-shadow: 0 0 0 16px transparent;
+  }
+}
+
+@media (max-width: 34rem) {
+  .node:not(:first-child, :last-child, .engine) {
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.5rem;
+    font-size: 0.82rem;
+    text-align: center;
+  }
+
+  .tabs button {
+    font-size: 0.88rem;
+  }
+}

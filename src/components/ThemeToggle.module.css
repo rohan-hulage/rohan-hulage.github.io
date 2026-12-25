@@ -1,0 +1,33 @@
+.toggle {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--text-soft);
+  cursor: pointer;
+  place-items: center;
+}
+
+.toggle:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.toggle span {
+  display: grid;
+}
+
+.moon {
+  display: none !important;
+}
+
+:global([data-theme='light']) .moon {
+  display: grid !important;
+}
+
+:global([data-theme='light']) .sun {
+  display: none;
+}
